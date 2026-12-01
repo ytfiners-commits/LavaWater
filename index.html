@@ -2,611 +2,944 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07120f">
-<meta name="description" content="Join LavaWater SMP Minecraft Survival. Build, grind, explore and survive with friends.">
-<title>LavaWater SMP | Minecraft Survival</title>
-
-<style>
-:root {
-  --green: #48df9a;
-  --background: #07120f;
-  --muted: #b0c5bc;
-  --line: #29463b;
-}
-
-* { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #f3fff7;
-  background: #050b09;
-}
-
-a { color: inherit; }
-
-#app {
-  min-height: 100vh;
-  background:
-    linear-gradient(90deg, rgba(2,8,6,.88), rgba(3,12,9,.55)),
-    linear-gradient(180deg, rgba(3,12,9,.1), rgba(1,5,3,.9)),
-    url("https://static0.gamerantimages.com/wordpress/wp-content/uploads/2025/02/minecraft-key-art-feature.jpg")
-    center / cover fixed;
-}
-
-.wrap {
-  width: min(1100px, 92%);
-  margin: auto;
-}
-
-/* Navigation */
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 23px 0;
-  border-bottom: 1px solid #ffffff12;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  font-size: 19px;
-}
-
-.logo {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  color: #092014;
-  background: var(--green);
-  font-size: 21px;
-  box-shadow: 0 0 25px #48df9a22;
-}
-
-.brand span { color: var(--green); }
-
-.brand small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 9px;
-}
-
-.nav a {
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #07120fd9;
-  transition: .2s;
-}
-
-.nav a:hover {
-  color: var(--green);
-  border-color: var(--green);
-  transform: translateY(-2px);
-}
-
-.eyebrow {
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-}
-
-/* Buttons */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 14px 19px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #07120ff2;
-  color: #effff5;
-  text-decoration: none;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 900;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  border-color: var(--green);
-  background: #18382a;
-}
-
-.btn-primary {
-  color: #06170e;
-  background: linear-gradient(135deg, #6cf0ad, #35c981);
-  border-color: #48df9a;
-}
-
-.btn-primary:hover {
-  background: #83ffc0;
-  color: #06170e;
-}
-
-.btn-secondary {
-  background: #07120feF;
-}
-
-/* Main hero */
-
-.hero {
-  display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  align-items: center;
-  gap: 45px;
-  padding: 75px 0 60px;
-}
-
-.hero h1 {
-  margin: 20px 0;
-  font-size: clamp(53px, 8vw, 100px);
-  line-height: .94;
-  letter-spacing: -2px;
-  font-weight: 1000;
-  text-shadow: 0 8px 35px #0009;
-}
-
-.hero h1 span { color: var(--green); }
-
-.lead {
-  max-width: 520px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.9;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.tagline {
-  margin-top: 24px;
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  line-height: 1.8;
-}
-
-.hero-image {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #48df9a55;
-  border-radius: 20px;
-  background: #07120f;
-  box-shadow: 0 25px 75px #0009, 0 0 35px #48df9a12;
-}
-
-.hero-image img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 4.1;
-  object-fit: cover;
-}
-
-.hero-image:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 45%, #030a07d9);
-  pointer-events: none;
-}
-
-.image-caption {
-  position: absolute;
-  bottom: 18px;
-  left: 18px;
-  z-index: 1;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
-}
-
-/* Join server panel */
-
-.join-panel {
-  margin: 15px 0 45px;
-  padding: clamp(24px, 5vw, 48px);
-  border: 1px solid #48df9a55;
-  border-radius: 18px;
-  background: #05100cee;
-  text-align: center;
-  box-shadow: 0 25px 70px #0006;
-}
-
-.join-panel h2 {
-  margin: 12px 0;
-  font-size: clamp(30px, 5vw, 52px);
-}
-
-.join-panel > p {
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.ip-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 25px 0;
-}
-
-.ip {
-  padding: 15px 20px;
-  border: 1px dashed #48df9a88;
-  border-radius: 9px;
-  background: #07120f;
-  color: var(--green);
-  font-family: monospace;
-  font-size: clamp(19px, 4vw, 27px);
-  font-weight: 900;
-  overflow-wrap: anywhere;
-}
-
-.status {
-  min-height: 20px;
-  color: var(--green);
-  font-size: 13px;
-}
-
-.owners {
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.owners strong { color: white; }
-
-/* Quick links */
-
-.links-section {
-  padding: 35px 0 65px;
-}
-
-.section-heading {
-  text-align: center;
-  margin: 0 auto 28px;
-  max-width: 650px;
-}
-
-.section-heading h2 {
-  margin: 12px 0;
-  font-size: clamp(32px, 5vw, 48px);
-}
-
-.section-heading p {
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.links-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.link-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 25px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: linear-gradient(145deg, #10221bdc, #05100ff2);
-  transition: .25s;
-}
-
-.link-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--green);
-  box-shadow: 0 15px 35px #0006;
-}
-
-.link-icon { font-size: 32px; }
-
-.link-card h3 {
-  margin: 15px 0 8px;
-}
-
-.link-card p {
-  flex: 1;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-.link-card .btn {
-  margin-top: 12px;
-  width: 100%;
-}
-
-/* Footer */
-
-.footer {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 22px 0 28px;
-  border-top: 1px solid #ffffff20;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.footer a {
-  color: var(--green);
-  text-decoration: none;
-}
-
-@media (max-width: 760px) {
-  #app {
-    background-attachment: scroll;
-  }
-
-  .topbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .nav {
-    justify-content: flex-start;
-    width: 100%;
-  }
-
-  .nav a {
-    padding: 10px 12px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 48px 0 35px;
-  }
-
-  .hero h1 {
-    font-size: clamp(52px, 13vw, 78px);
-  }
-
-  .hero-image img {
-    aspect-ratio: 16 / 11;
-  }
-
-  .links-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .links-section {
-    padding-top: 20px;
-  }
-
-  .footer {
-    flex-direction: column;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Welcome to LavaWater SMP — survive, build, and prepare for ENDWAR.">
+  <title>LavaWater SMP | Home</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --orange:#ff641e;
+      --gold:#ffbd62;
+      --red:#f12e32;
+      --blue:#39baff;
+      --purple:#bd55ff;
+      --text:#fff7f1;
+      --muted:#c3b7b1;
+      --line:#ffffff24;
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      margin:0;
+      background:#080a10;
+      color:var(--text);
+      font-family:Inter,system-ui,sans-serif;
+    }
+
+    body:before {
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:
+        linear-gradient(180deg,#07091080,#080a10e8 70%,#080a10f5),
+        url("lavawater-endwar-background.png") center top/cover fixed no-repeat;
+    }
+
+    body:after {
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background:
+        radial-gradient(ellipse at 10% 20%,#ff4c1c22,transparent 38%),
+        radial-gradient(ellipse at 90% 30%,#1689d322,transparent 40%);
+    }
+
+    a { color:inherit;text-decoration:none; }
+    .wrap { width:min(1160px,calc(100% - 36px));margin:auto; }
+
+    header {
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:#070910d9;
+      backdrop-filter:blur(15px);
+      border-bottom:1px solid var(--line);
+    }
+
+    nav {
+      min-height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:11px;
+      font-family:"Barlow Condensed",sans-serif;
+      font-weight:900;
+      font-size:25px;
+      letter-spacing:.6px;
+    }
+
+    .crest {
+      width:45px;
+      height:45px;
+      display:grid;
+      place-items:center;
+      border-radius:13px;
+      background:linear-gradient(145deg,#ffcf71,#ff571e 60%,#a91d27);
+      box-shadow:0 0 24px #ff5b244f;
+    }
+
+    .crest svg { width:31px;height:31px; }
+    .brand span:last-child em { font-style:normal;color:var(--blue); }
+
+    .links {
+      display:flex;
+      align-items:center;
+      gap:5px;
+      flex-wrap:wrap;
+    }
+
+    .links a {
+      padding:10px 12px;
+      border-radius:8px;
+      color:#e3d9d5;
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:.8px;
+      transition:.2s;
+    }
+
+    .links a:hover,.links .active {
+      color:#fff;
+      background:#ff63221e;
+    }
+
+    .links .join-link {
+      border:1px solid #ff793e77;
+      color:#ffc18c;
+    }
+
+    .hero {
+      min-height:620px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:90px 0 65px;
+    }
+
+    .hero-inner { max-width:850px; }
+
+    .kicker {
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      padding:8px 13px;
+      border:1px solid #ff8c5266;
+      border-radius:99px;
+      background:#100d0bc9;
+      color:#ffd0a3;
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:2px;
+    }
+
+    .dot {
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:#ff4a26;
+      box-shadow:0 0 12px #ff4a26;
+      animation:blink 1.4s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity:.35;transform:scale(.7); }
+    }
+
+    h1 {
+      margin:24px 0 14px;
+      font:900 clamp(65px,11vw,118px)/.82 "Barlow Condensed",Impact,sans-serif;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      text-shadow:0 8px 35px #000;
+    }
+
+    h1 .lava {
+      display:block;
+      background:linear-gradient(95deg,#fff1d7,#ffb34d 38%,#ff4c25 68%,#42bfff);
+      background-clip:text;
+      -webkit-background-clip:text;
+      color:transparent;
+      filter:drop-shadow(0 0 24px #ff5a2a55);
+    }
+
+    .hero p {
+      max-width:650px;
+      margin:22px auto 0;
+      color:#e1d5ce;
+      font-size:15px;
+      line-height:1.8;
+      text-shadow:0 2px 10px #000;
+    }
+
+    .actions {
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:28px;
+    }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      padding:14px 20px;
+      border:1px solid #ffffff38;
+      border-radius:10px;
+      background:#080a10b8;
+      color:#fff;
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:1px;
+      cursor:pointer;
+      transition:.2s;
+    }
+
+    .btn:hover {
+      transform:translateY(-3px);
+      border-color:#ff9a60;
+      box-shadow:0 9px 26px #ff5b242c;
+    }
+
+    .btn-hot {
+      border:0;
+      color:#210b04;
+      background:linear-gradient(110deg,#ffd17a,#ff6b21 68%,#ef302d);
+      box-shadow:0 8px 30px #ff5a2c42;
+    }
+
+    .btn-blue {
+      border-color:#39baff88;
+      color:#a7e4ff;
+      background:#0a2435d9;
+    }
+
+    .ip-box {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      width:min(440px,100%);
+      margin:24px auto 0;
+      padding:9px 10px 9px 15px;
+      border:1px solid #ff814d77;
+      border-radius:12px;
+      background:#080a10e8;
+      box-shadow:0 0 28px #ff5a2520;
+    }
+
+    .ip {
+      flex:1;
+      overflow-wrap:anywhere;
+      text-align:left;
+      font:800 15px Consolas,monospace;
+      color:#ffe0c5;
+    }
+
+    .copy {
+      padding:11px 13px;
+      border:0;
+      border-radius:8px;
+      background:linear-gradient(120deg,#ffb45b,#ff5a20);
+      color:#1a0a04;
+      font-size:10px;
+      font-weight:900;
+      cursor:pointer;
+    }
+
+    .mini-stats {
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:34px;
+    }
+
+    .stat {
+      min-width:150px;
+      padding:13px 17px;
+      border:1px solid var(--line);
+      border-radius:11px;
+      background:#080a10bf;
+      backdrop-filter:blur(8px);
+    }
+
+    .stat b {
+      display:block;
+      font:800 21px "Barlow Condensed",sans-serif;
+      letter-spacing:1px;
+    }
+
+    .stat small {
+      display:block;
+      margin-top:3px;
+      color:#b9aaa2;
+      font-size:9px;
+      font-weight:800;
+      letter-spacing:1.4px;
+    }
+
+    main section { padding:30px 0; }
+
+    .section-head {
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    .eyebrow {
+      color:var(--gold);
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:2.5px;
+      text-transform:uppercase;
+    }
+
+    h2 {
+      margin:9px 0;
+      font:900 clamp(34px,5vw,48px)/1 "Barlow Condensed",sans-serif;
+      text-transform:uppercase;
+    }
+
+    .section-head p {
+      margin:0;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.7;
+    }
+
+    /* ONLINE PLAYERS */
+
+    .online-section {
+      max-width:760px;
+      margin:0 auto;
+      padding:22px;
+      border:1px solid #39baff77;
+      border-radius:17px;
+      background:linear-gradient(120deg,#071a28ed,#0b101bed);
+      box-shadow:0 0 35px #168bd326;
+      text-align:center;
+    }
+
+    .online-heading {
+      color:#9bdfff;
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:3px;
+    }
+
+    .server-status {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:9px;
+      margin-top:15px;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:2px;
+    }
+
+    .status-dot {
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#888;
+    }
+
+    .status-dot.online {
+      background:#39ff88;
+      box-shadow:0 0 13px #39ff88;
+    }
+
+    .status-dot.offline {
+      background:#ff3939;
+      box-shadow:0 0 13px #ff3939;
+    }
+
+    .player-number {
+      margin-top:12px;
+      font:900 clamp(55px,9vw,80px)/1 "Barlow Condensed",sans-serif;
+      color:#fff;
+      text-shadow:0 0 25px #39baff55;
+    }
+
+    .player-number span {
+      color:#39baff;
+    }
+
+    .player-label {
+      margin-top:5px;
+      color:#9bdfff;
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:3px;
+    }
+
+    .player-message {
+      margin-top:13px;
+      color:#aabfce;
+      font-size:11px;
+    }
+
+    .player-refresh {
+      margin-top:13px;
+      color:#71899c;
+      font-size:9px;
+    }
+
+    .feature-grid {
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:13px;
+    }
+
+    .feature {
+      padding:20px 16px;
+      text-align:center;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:linear-gradient(145deg,#101522ef,#0b0d14ee);
+      backdrop-filter:blur(8px);
+      transition:.22s;
+    }
+
+    .feature:hover {
+      transform:translateY(-4px);
+      border-color:#ff793f88;
+      box-shadow:0 12px 35px #0008;
+    }
+
+    .feature .emoji { font-size:30px; }
+    .feature h3 { margin:10px 0 6px;font-size:13px; }
+
+    .feature p {
+      margin:0;
+      color:#bdb0a9;
+      font-size:11px;
+      line-height:1.6;
+    }
+
+    .announcement {
+      display:grid;
+      grid-template-columns:1.4fr .8fr;
+      align-items:center;
+      gap:20px;
+      padding:28px;
+      border:1px solid #ff4b4b99;
+      border-radius:17px;
+      background:linear-gradient(105deg,#240d11ed,#120d13ed 65%,#10192aed);
+      box-shadow:0 0 35px #ff252522;
+      overflow:hidden;
+    }
+
+    .alert {
+      display:inline-block;
+      padding:7px 10px;
+      border:1px solid #ff555577;
+      border-radius:6px;
+      background:#ff29291b;
+      color:#ff9b86;
+      font-size:9px;
+      font-weight:900;
+      letter-spacing:1.8px;
+    }
+
+    .announcement h2 {
+      margin:14px 0 8px;
+      font-size:clamp(38px,6vw,62px);
+    }
+
+    .announcement h2 span { color:#ff5a34; }
+
+    .announcement p {
+      max-width:570px;
+      margin:0;
+      color:#d0c0ba;
+      font-size:12px;
+      line-height:1.8;
+    }
+
+    .endwar-art {
+      display:grid;
+      place-items:center;
+      min-height:145px;
+      border:1px solid #ff4d3b55;
+      border-radius:12px;
+      background:radial-gradient(ellipse,#ff2e302e,transparent 65%);
+      font:900 clamp(37px,6vw,65px)/.9 "Barlow Condensed",sans-serif;
+      color:#ff513b;
+      text-shadow:0 0 25px #ff2727a8;
+      transform:skew(-7deg);
+    }
+
+    .code-panel {
+      max-width:760px;
+      margin:auto;
+      padding:22px;
+      border:1px solid #bb5aff88;
+      border-radius:15px;
+      background:linear-gradient(120deg,#170d24ed,#0c0d19ed);
+      box-shadow:0 0 32px #9d37ff1d;
+      text-align:center;
+    }
+
+    .code-panel h2 { color:#d99cff; }
+
+    .code-panel p {
+      margin:8px 0;
+      color:#d0c1d9;
+      font-size:12px;
+    }
+
+    .coming {
+      display:inline-flex;
+      margin-top:10px;
+      padding:10px 16px;
+      border:1px dashed #c36cff88;
+      border-radius:8px;
+      color:#dcb1ff;
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:2px;
+      cursor:not-allowed;
+      user-select:none;
+      pointer-events:none;
+    }
+
+    footer {
+      margin-top:40px;
+      padding:25px 0 32px;
+      border-top:1px solid var(--line);
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      color:#a99b94;
+      font-size:10px;
+    }
+
+    footer strong { color:#eee0d8; }
+
+    .toast {
+      position:fixed;
+      bottom:22px;
+      left:50%;
+      z-index:30;
+      transform:translate(-50%,20px);
+      padding:12px 16px;
+      border:1px solid #ff9d5c66;
+      border-radius:9px;
+      background:#17100d;
+      color:#ffe3c9;
+      font-size:12px;
+      font-weight:800;
+      opacity:0;
+      pointer-events:none;
+      transition:.2s;
+    }
+
+    .toast.show {
+      opacity:1;
+      transform:translate(-50%,0);
+    }
+
+    @media(max-width:780px) {
+      nav {
+        padding:12px 0;
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .links { gap:1px; }
+      .links a { padding:8px 9px;font-size:9px; }
+      .hero { min-height:560px;padding:68px 0 45px; }
+      .feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .announcement { grid-template-columns:1fr; }
+      .endwar-art { min-height:95px; }
+      .stat { min-width:calc(50% - 8px);flex:1; }
+    }
+
+    @media(max-width:440px) {
+      .wrap { width:calc(100% - 24px); }
+      .ip-box { align-items:stretch;flex-direction:column; }
+      .ip { text-align:center;padding:7px; }
+      .copy { width:100%; }
+      .feature { padding:17px 11px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
+      }
+    }
+  </style>
 </head>
 
 <body>
-<main id="app">
-<div class="wrap">
 
-<header class="topbar">
-  <a href="index.html" class="brand" style="text-decoration:none">
-    <div class="logo">LW</div>
-    <div>
-      LAVA<span>WATER</span>
-      <small>SURVIVAL SMP</small>
-    </div>
-  </a>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="index.html">
+        <span class="crest" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 3 24 12 34 8 29 18 37 24 26 26 24 37 17 29 8 34 12 23 3 18 14 16 20 3Z"
+              fill="#26100a" stroke="#fff0d7" stroke-width="1.5"/>
+            <path d="M18 30c-5-5 2-8 1-14 7 5 9 10 4 15-2 2-4 1-5-1Z"
+              fill="#ffb347"/>
+          </svg>
+        </span>
+        <span>LAVA<span><em>WATER</em></span> SMP</span>
+      </a>
 
-  <nav class="nav" aria-label="Main navigation">
-    <a href="index.html" aria-current="page">HOME</a>
-    <a href="community.html">RULES</a>
-    <a href="socials.html">SOCIALS</a>
-    <a href="#join">JOIN SERVER</a>
-  </nav>
+      <div class="links">
+        <a class="active" href="index.html">HOME</a>
+        <a href="community.html">RULES</a>
+        <a href="#features">FEATURES</a>
+        <a href="socials.html">SOCIALS</a>
+        <a href="https://discord.gg/ndTJ2vX34" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
+        <a class="join-link" href="#join">JOIN SERVER</a>
+      </div>
+    </nav>
+  </div>
 </header>
 
-<section class="hero">
-  <div>
-    <div class="eyebrow">✦ Your next adventure starts here</div>
+<main>
 
-    <h1>BUILD.<br>GRIND.<br><span>SURVIVE.</span></h1>
+  <!-- HERO -->
 
-    <p class="lead">
-      Welcome to LavaWater SMP. Explore the world, gather resources,
-      build your base, protect your land, and create your own survival
-      story with friends.
-    </p>
+  <section class="hero">
+    <div class="wrap hero-inner">
 
-    <div class="actions">
-      <a class="btn btn-primary" href="#join">⛏ JOIN LAVAWATER →</a>
-      <a class="btn btn-secondary" href="community.html">📜 READ THE RULES</a>
+      <div class="kicker">
+        <span class="dot"></span>
+        WELCOME TO LAVAWATER SMP
+      </div>
+
+      <h1>
+        SURVIVE.
+        <span class="lava">FIGHT. DOMINATE.</span>
+      </h1>
+
+      <p>
+        Enter the ultimate Minecraft Survival & PvP experience.
+        Build your base, make your name, gather your allies and
+        prepare for the battle that will change everything.
+      </p>
+
+      <div class="ip-box">
+        <span class="ip" id="serverIp">mc.lavawater.gt.tc</span>
+        <button class="copy" id="copyButton" type="button">COPY IP</button>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-hot" href="#join">⛏ JOIN LAVAWATER</a>
+        <a class="btn btn-blue" href="#endwar">⚔ ENDWAR ANNOUNCEMENT</a>
+      </div>
+
+      <div class="mini-stats">
+        <div class="stat">
+          <b>⚔ SURVIVAL & PvP</b>
+          <small>MAKE YOUR LEGACY</small>
+        </div>
+        <div class="stat">
+          <b>💎 YOUR ADVENTURE</b>
+          <small>GRIND • BUILD • EXPLORE</small>
+        </div>
+        <div class="stat">
+          <b>🔥 ENDWAR AWAITS</b>
+          <small>PREPARE FOR THE FIGHT</small>
+        </div>
+      </div>
+
     </div>
+  </section>
 
-    <div class="tagline">
-      GRIND • BUILD • EXPLORE • SURVIVE
-    </div>
+  <div class="wrap">
+
+    <!-- LIVE ONLINE PLAYERS -->
+
+    <section id="online">
+      <div class="section-head">
+        <div class="eyebrow">LIVE SERVER INFORMATION</div>
+        <h2>🌐 SERVER STATUS</h2>
+        <p>See how many players are currently on LavaWater SMP.</p>
+      </div>
+
+      <div class="online-section">
+
+        <div class="online-heading">LAVAWATER NETWORK</div>
+
+        <div class="server-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="serverStatus">CHECKING SERVER...</span>
+        </div>
+
+        <div class="player-number">
+          <span id="onlinePlayers">--</span>
+          / <span id="maxPlayers">--</span>
+        </div>
+
+        <div class="player-label">PLAYERS ONLINE</div>
+
+        <div class="player-message" id="playerMessage">
+          Connecting to LavaWater...
+        </div>
+
+        <div class="player-refresh" id="lastUpdated">
+          Updating automatically every 30 seconds
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section id="features">
+      <div class="section-head">
+        <div class="eyebrow">YOUR WORLD. YOUR STORY.</div>
+        <h2>WHAT MAKES LAVAWATER?</h2>
+        <p>Everything starts with one block. What happens next is up to you.</p>
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature">
+          <div class="emoji">⚔️</div>
+          <h3>Survival & PvP</h3>
+          <p>Survive, fight and become the strongest.</p>
+        </article>
+
+        <article class="feature">
+          <div class="emoji">💎</div>
+          <h3>Build Your Legacy</h3>
+          <p>Explore, collect resources and grow your base.</p>
+        </article>
+
+        <article class="feature">
+          <div class="emoji">👥</div>
+          <h3>Active Community</h3>
+          <p>Team up with friends and meet new players.</p>
+        </article>
+
+        <article class="feature">
+          <div class="emoji">📅</div>
+          <h3>Events & More</h3>
+          <p>Be ready for server events and announcements.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ENDWAR -->
+
+    <section id="endwar">
+      <div class="announcement">
+
+        <div>
+          <span class="alert">🚨 MAJOR ANNOUNCEMENT</span>
+
+          <h2>PREPARE FOR <span>ENDWAR.</span></h2>
+
+          <p>
+            The ultimate LavaWater SMP showdown is coming.
+            Gear up, gather your allies and get ready for the
+            biggest battle in server history. Watch our Discord
+            for official event updates.
+          </p>
+
+          <div class="actions" style="justify-content:flex-start">
+            <a class="btn btn-hot"
+               href="https://discord.gg/ndTJ2vX34"
+               target="_blank"
+               rel="noopener noreferrer">
+              GET ENDWAR UPDATES ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="endwar-art" aria-label="Endwar artwork">
+          ENDWAR
+        </div>
+
+      </div>
+    </section>
+
+    <!-- REDEEM CODES -->
+
+    <section id="codes">
+      <div class="section-head">
+        <div class="eyebrow">COMMUNITY REWARDS</div>
+        <h2>🎁 WEEKLY REDEEM CODE</h2>
+        <p>New rewards will be announced here. Check back each week.</p>
+      </div>
+
+      <div class="code-panel">
+        <h2>COMING SOON</h2>
+        <p>
+          Weekly LavaWater rewards are being prepared.
+          Stay tuned!
+        </p>
+        <span class="coming" aria-disabled="true">
+          🔒 REDEEM CODES LOCKED
+        </span>
+      </div>
+    </section>
+
+    <!-- JOIN -->
+
+    <section id="join">
+      <div class="section-head">
+        <div class="eyebrow">YOUR ADVENTURE STARTS HERE</div>
+        <h2>READY TO JOIN LAVAWATER?</h2>
+        <p>Add the server address in Minecraft Java and jump into the action.</p>
+
+        <div class="actions">
+          <a class="btn btn-hot"
+             href="https://discord.gg/ndTJ2vX34"
+             target="_blank"
+             rel="noopener noreferrer">
+            JOIN OUR DISCORD ↗
+          </a>
+
+          <a class="btn"
+             href="https://www.youtube.com/@ItsLava67"
+             target="_blank"
+             rel="noopener noreferrer">
+            WATCH ITSLAVA ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 <strong>LavaWater SMP</strong></span>
+      <span>BUILD • FIGHT • SURVIVE • DOMINATE</span>
+    </footer>
+
   </div>
-
-  <div class="hero-image">
-    <img
-      src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2025/02/minecraft-key-art-feature.jpg"
-      alt="Minecraft adventure landscape"
-      fetchpriority="high"
-    >
-    <div class="image-caption">LAVAWATER SMP • YOUR WORLD AWAITS</div>
-  </div>
-</section>
-
-<section class="join-panel" id="join">
-  <div class="eyebrow">Your adventure begins here</div>
-  <h2>JOIN LAVAWATER SMP</h2>
-  <p>Open Minecraft, add our server, and get ready to grind.</p>
-
-  <div class="ip-box">
-    <div class="ip" id="serverIp">lavawater.mcsh.io</div>
-    <button class="btn btn-primary" id="copyIp" type="button">
-      📋 COPY SERVER IP
-    </button>
-  </div>
-
-  <p class="status" id="copyStatus" aria-live="polite"></p>
-
-  <div class="actions" style="justify-content:center">
-    <a class="btn btn-secondary"
-       href="https://discord.gg/ndTJ2vX34"
-       target="_blank" rel="noopener noreferrer">
-      💬 JOIN DISCORD ↗
-    </a>
-
-    <a class="btn btn-secondary"
-       href="https://www.youtube.com/@ItsLava67"
-       target="_blank" rel="noopener noreferrer">
-      ▶ WATCH YOUTUBE ↗
-    </a>
-  </div>
-
-  <div class="owners">
-    Owned by <strong>ItsLava</strong> &amp; <strong>BlueOceanWater</strong>
-  </div>
-</section>
-
-<section class="links-section">
-  <div class="section-heading">
-    <div class="eyebrow">Everything you need</div>
-    <h2>EXPLORE LAVAWATER</h2>
-    <p>
-      Find the server rules, visit our socials, and connect with
-      the LavaWater community.
-    </p>
-  </div>
-
-  <div class="links-grid">
-
-    <article class="link-card">
-      <div class="link-icon">📜</div>
-      <h3>Server Rules</h3>
-      <p>
-        Read the rules before playing. Respect other players,
-        play fairly, and help keep the server enjoyable.
-      </p>
-      <a class="btn btn-primary" href="community.html">
-        READ THE RULES →
-      </a>
-    </article>
-
-    <article class="link-card">
-      <div class="link-icon">🌐</div>
-      <h3>Socials & Community</h3>
-      <p>
-        Find our social links, follow server updates,
-        and stay connected with the LavaWater community.
-      </p>
-      <a class="btn btn-primary" href="socials.html">
-        EXPLORE SOCIALS →
-      </a>
-    </article>
-
-    <article class="link-card">
-      <div class="link-icon">⛏️</div>
-      <h3>Start Grinding</h3>
-      <p>
-        Join the survival world, collect resources, find
-        a place to build, and start your adventure.
-      </p>
-      <button class="btn btn-primary" type="button" id="copyIpBottom">
-        COPY SERVER IP →
-      </button>
-    </article>
-
-  </div>
-</section>
-
-<footer class="footer">
-  <span>© 2026 LavaWater SMP</span>
-  <span>Mine. Build. Explore. Survive.</span>
-  <span>
-    <a href="community.html">Rules</a> ·
-    <a href="socials.html">Socials</a> ·
-    <a href="#join">Join Server</a>
-  </span>
-</footer>
-
-</div>
 </main>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const SERVER_IP = "lavawater.mcsh.io";
+  // COPY SERVER IP
 
-async function copyServerIp() {
-  const status = document.getElementById("copyStatus");
+  const copyButton = document.getElementById("copyButton");
+  const serverIp = document.getElementById("serverIp").textContent.trim();
+  const toast = document.getElementById("toast");
 
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(SERVER_IP);
-      status.textContent = "Server IP copied! See you in-game.";
-    } else {
-      window.prompt("Copy the LavaWater server IP:", SERVER_IP);
-      status.textContent = "Copy the IP shown in the box.";
-    }
-  } catch (error) {
-    window.prompt("Copy the LavaWater server IP:", SERVER_IP);
-    status.textContent = "Copy the IP shown in the box.";
+  let toastTimer;
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2200);
   }
-}
 
-document.getElementById("copyIp")
-  .addEventListener("click", copyServerIp);
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(serverIp);
+      showToast("Server IP copied!");
+    } catch {
+      showToast("Server IP: " + serverIp);
+    }
+  });
 
-document.getElementById("copyIpBottom")
-  .addEventListener("click", copyServerIp);
+
+  // LIVE ONLINE PLAYERS
+
+  const SERVER_IP = "mc.lavawater.gt.tc";
+
+  async function updateServerStatus() {
+
+    const statusText = document.getElementById("serverStatus");
+    const statusDot = document.getElementById("statusDot");
+    const onlinePlayers = document.getElementById("onlinePlayers");
+    const maxPlayers = document.getElementById("maxPlayers");
+    const message = document.getElementById("playerMessage");
+    const lastUpdated = document.getElementById("lastUpdated");
+
+    try {
+
+      const response = await fetch(
+        `https://api.mcsrvstat.us/3/${SERVER_IP}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Status API unavailable");
+      }
+
+      const data = await response.json();
+
+      if (data.online) {
+
+        statusText.textContent = "SERVER ONLINE";
+        statusDot.className = "status-dot online";
+
+        onlinePlayers.textContent = data.players?.online ?? 0;
+        maxPlayers.textContent = data.players?.max ?? "?";
+
+        message.textContent = "LavaWater SMP is ready to play!";
+
+      } else {
+
+        statusText.textContent = "SERVER OFFLINE";
+        statusDot.className = "status-dot offline";
+
+        onlinePlayers.textContent = "0";
+        maxPlayers.textContent = "--";
+
+        message.textContent = "The server is currently offline.";
+
+      }
+
+      lastUpdated.textContent =
+        "Last checked: " + new Date().toLocaleTimeString();
+
+    } catch (error) {
+
+      statusText.textContent = "STATUS UNAVAILABLE";
+      statusDot.className = "status-dot";
+
+      onlinePlayers.textContent = "--";
+      maxPlayers.textContent = "--";
+
+      message.textContent =
+        "Could not retrieve server status. Try again shortly.";
+
+      lastUpdated.textContent = "Waiting for the next update...";
+
+    }
+
+  }
+
+  updateServerStatus();
+
+  // Refresh every 30 seconds
+  setInterval(updateServerStatus, 30000);
+
 </script>
 
 </body>
